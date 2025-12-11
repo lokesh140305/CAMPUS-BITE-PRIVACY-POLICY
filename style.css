@@ -1,0 +1,44 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+/* Base Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+/* Page Fade In Animation */
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+@keyframes fadeInUp {
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #f1f1f1; }
+::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+
+/* Back to Top Button */
+#backToTop {
+    transition: all 0.3s ease;
+    opacity: 0;
+    visibility: hidden;
+}
+#backToTop.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Consent Banner Slide-up */
+#consentBanner {
+    animation: slideUp 0.5s ease-out 1s forwards;
+    transform: translateY(100%);
+}
+@keyframes slideUp {
+    to { transform: translateY(0); }
+}
