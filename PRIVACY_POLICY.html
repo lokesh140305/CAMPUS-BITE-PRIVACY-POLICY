@@ -8,153 +8,177 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
-        body { font-family: 'Inter', sans-serif; }
+        
+        /* --- CUSTOM CSS --- */
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+
+        /* 1. Page Fade In Animation */
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* 2. Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #ea580c; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #c2410c; }
+
+        /* 3. Back to Top Button */
+        #backToTop {
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        #backToTop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* 4. Consent Banner Slide-up */
+        #consentBanner {
+            animation: slideUp 0.5s ease-out 1s forwards; /* 1s delay */
+            transform: translateY(100%);
+        }
+        @keyframes slideUp {
+            to { transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800">
 
-    <div class="max-w-3xl mx-auto min-h-screen bg-white shadow-xl my-8 rounded-lg overflow-hidden">
+    <div class="fade-in-up max-w-3xl mx-auto min-h-screen bg-white shadow-xl my-8 rounded-lg overflow-hidden relative">
         
-        <div class="bg-orange-600 text-white p-8 text-center">
-            <h1 class="text-3xl font-bold mb-2">Campus Bite</h1>
-            <h2 class="text-xl font-medium opacity-90">Privacy Policy</h2>
-            <p class="text-sm mt-4 opacity-75">Last Updated: December 9, 2024</p>
+        <div class="bg-orange-600 text-white p-8 text-center relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/food.png')]"></div>
+            <h1 class="text-3xl font-bold mb-2 relative z-10">Campus Bite</h1>
+            <h2 class="text-xl font-medium opacity-90 relative z-10">Privacy Policy</h2>
+            <p class="text-sm mt-4 opacity-75 relative z-10">Last Updated: December 9, 2024</p>
         </div>
 
         <div class="p-8 space-y-8">
-
             <section>
-                <p class="text-gray-600">
+                <p class="text-gray-600 leading-relaxed">
                     Campus Bite ("we", "our", or "us") operates the Campus Bite mobile application. By using our App, you consent to the data practices described in this statement.
                 </p>
             </section>
 
-            <section>
-                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b">1. Information We Collect</h3>
-                
+            <section class="hover:bg-slate-50 transition p-4 rounded-lg -mx-4">
+                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-orange-100">1. Information We Collect</h3>
                 <div class="grid md:grid-cols-2 gap-4">
-                    <div class="bg-slate-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-orange-600 mb-2">Personal Information</h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
-                            <li><strong>Name:</strong> For identity & personalization</li>
-                            <li><strong>Email:</strong> Account creation & alerts</li>
-                            <li><strong>Phone:</strong> Order notifications</li>
-                            <li><strong>Reg Number:</strong> Student verification</li>
-                            <li><strong>Branch:</strong> Campus specific features</li>
+                    <div class="bg-white border border-slate-100 shadow-sm p-4 rounded-lg">
+                        <h4 class="font-semibold text-orange-600 mb-2"><i class="fas fa-user-circle mr-2"></i>Personal Info</h4>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Name</span> <span class="text-xs text-gray-400">Identity</span></li>
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Email</span> <span class="text-xs text-gray-400">Account</span></li>
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Reg No.</span> <span class="text-xs text-gray-400">Verify</span></li>
                         </ul>
                     </div>
-                    <div class="bg-slate-50 p-4 rounded-lg">
-                        <h4 class="font-semibold text-orange-600 mb-2">Order & Device Data</h4>
-                        <ul class="list-disc list-inside space-y-1 text-sm text-gray-700">
-                            <li><strong>Orders:</strong> History, items, status</li>
-                            <li><strong>Payments:</strong> Transaction details via Razorpay</li>
-                            <li><strong>Device:</strong> Model, OS version</li>
-                            <li><strong>Usage:</strong> Error logs & crash reports</li>
+                    <div class="bg-white border border-slate-100 shadow-sm p-4 rounded-lg">
+                        <h4 class="font-semibold text-orange-600 mb-2"><i class="fas fa-mobile-alt mr-2"></i>Tech Data</h4>
+                        <ul class="text-sm text-gray-700 space-y-2">
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Device</span> <span class="text-xs text-gray-400">Model/OS</span></li>
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Logs</span> <span class="text-xs text-gray-400">Crashes</span></li>
+                            <li class="flex justify-between border-b border-slate-50 pb-1"><span>Usage</span> <span class="text-xs text-gray-400">Analytics</span></li>
                         </ul>
                     </div>
                 </div>
             </section>
 
             <section>
-                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b">2. How We Use Your Data</h3>
-                <ul class="grid sm:grid-cols-2 gap-3 text-sm">
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> Order Processing & Fulfillment</li>
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> Secure Payment Processing</li>
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> User Account Management</li>
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> App Performance Analytics</li>
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> Customer Support</li>
-                    <li class="flex items-center"><i class="fas fa-check text-green-500 w-6"></i> Order Updates & Notifications</li>
-                </ul>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-orange-100">2. How We Use Your Data</h3>
+                <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                    <div class="flex items-center p-2 bg-green-50 rounded text-green-800"><i class="fas fa-check-circle mr-3"></i> Order Fulfillment</div>
+                    <div class="flex items-center p-2 bg-green-50 rounded text-green-800"><i class="fas fa-shield-alt mr-3"></i> Secure Payments</div>
+                    <div class="flex items-center p-2 bg-green-50 rounded text-green-800"><i class="fas fa-user-cog mr-3"></i> Account Management</div>
+                    <div class="flex items-center p-2 bg-green-50 rounded text-green-800"><i class="fas fa-chart-line mr-3"></i> App Analytics</div>
+                </div>
             </section>
 
             <section>
-                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b">3. Third-Party Services</h3>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-orange-100">3. Third-Party Services</h3>
                 <div class="space-y-4">
-                    <div class="border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <div>
-                            <h4 class="font-bold text-lg text-emerald-600">Supabase</h4>
-                            <p class="text-sm text-gray-600">Database & Authentication</p>
-                            <p class="text-xs text-gray-500 mt-1">Shares: User profile, orders, menu items</p>
+                    <div class="border-l-4 border-emerald-500 bg-slate-50 p-4 rounded-r-lg shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-emerald-700">Supabase</h4>
+                                <p class="text-xs text-gray-500 mt-1">Database & Auth Provider</p>
+                            </div>
+                            <a href="https://supabase.com/privacy" target="_blank" class="text-xs bg-white border border-gray-200 hover:bg-gray-50 px-3 py-1 rounded text-gray-600 transition">Policy ↗</a>
                         </div>
-                        <a href="https://supabase.com/privacy" target="_blank" class="mt-2 sm:mt-0 text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded text-blue-600">View Policy ↗</a>
                     </div>
                     
-                    <div class="border border-slate-200 rounded-lg p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center">
-                        <div>
-                            <h4 class="font-bold text-lg text-blue-800">Razorpay</h4>
-                            <p class="text-sm text-gray-600">Payment Processing</p>
-                            <p class="text-xs text-gray-500 mt-1">Shares: Transaction amount, order details</p>
+                    <div class="border-l-4 border-blue-600 bg-slate-50 p-4 rounded-r-lg shadow-sm">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <h4 class="font-bold text-blue-800">Razorpay</h4>
+                                <p class="text-xs text-gray-500 mt-1">Payment Gateway</p>
+                            </div>
+                            <a href="https://razorpay.com/privacy/" target="_blank" class="text-xs bg-white border border-gray-200 hover:bg-gray-50 px-3 py-1 rounded text-gray-600 transition">Policy ↗</a>
                         </div>
-                        <a href="https://razorpay.com/privacy/" target="_blank" class="mt-2 sm:mt-0 text-xs bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded text-blue-600">View Policy ↗</a>
                     </div>
                 </div>
             </section>
 
             <section>
-                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b">4. Storage & Security</h3>
-                <div class="bg-blue-50 border-l-4 border-blue-500 p-4">
-                    <ul class="space-y-2 text-sm text-gray-700">
-                        <li><i class="fas fa-lock text-blue-500 mr-2"></i><strong>Security:</strong> Data stored on Supabase cloud with HTTPS encryption.</li>
-                        <li><i class="fas fa-credit-card text-blue-500 mr-2"></i><strong>Payments:</strong> Processed by Razorpay. We <strong>do not</strong> store card details on our servers.</li>
-                        <li><i class="fas fa-clock text-blue-500 mr-2"></i><strong>Retention:</strong> Order history kept for 3 years. Inactive accounts data deleted after 2 years.</li>
+                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b border-orange-100">4. Storage & Security</h3>
+                <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
+                    <ul class="space-y-3 text-sm text-gray-700">
+                        <li class="flex items-start"><i class="fas fa-server text-blue-500 mt-1 mr-3"></i><span>Data stored on <strong>Supabase</strong> with HTTPS encryption.</span></li>
+                        <li class="flex items-start"><i class="fas fa-credit-card text-blue-500 mt-1 mr-3"></i><span><strong>Razorpay</strong> handles payments. We never store card numbers.</span></li>
+                        <li class="flex items-start"><i class="fas fa-history text-blue-500 mt-1 mr-3"></i><span>Order history kept for <strong>3 years</strong>. Inactive accounts wiped after 2 years.</span></li>
                     </ul>
                 </div>
             </section>
 
-            <section>
-                <h3 class="text-xl font-bold text-gray-900 mb-4 pb-2 border-b">5. Data Sharing</h3>
-                <div class="grid sm:grid-cols-2 gap-6">
-                    <div>
-                        <h4 class="font-bold text-red-600 mb-2 flex items-center"><i class="fas fa-times-circle mr-2"></i> We Do NOT:</h4>
-                        <ul class="text-sm text-gray-600 space-y-1 list-disc pl-5">
-                            <li>Sell your personal info</li>
-                            <li>Share data for advertising</li>
-                            <li>Use data for unstated purposes</li>
-                        </ul>
-                    </div>
-                    <div>
-                        <h4 class="font-bold text-green-600 mb-2 flex items-center"><i class="fas fa-check-circle mr-2"></i> We MAY Share:</h4>
-                        <ul class="text-sm text-gray-600 space-y-1 list-disc pl-5">
-                            <li>With Service Providers (Supabase, Razorpay)</li>
-                            <li>When required by Law</li>
-                            <li>To protect rights and safety</li>
-                        </ul>
-                    </div>
-                </div>
-            </section>
-
-            <section class="grid sm:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="font-bold text-gray-900 mb-2">Your Rights</h3>
-                    <ul class="text-sm space-y-1 text-gray-600 list-disc pl-5">
-                        <li><strong>Access:</strong> Request copy of data</li>
-                        <li><strong>Correction:</strong> Update info</li>
-                        <li><strong>Deletion:</strong> Request account removal</li>
-                        <li><strong>Opt-out:</strong> Unsubscribe from promos</li>
-                    </ul>
-                </div>
-                <div>
-                    <h3 class="font-bold text-gray-900 mb-2">Children's Privacy</h3>
-                    <p class="text-sm text-gray-600">
-                        Campus Bite is intended for users <strong>aged 13+</strong>. We do not knowingly collect info from children under 13.
-                    </p>
-                </div>
-            </section>
-
-            <section class="bg-gray-900 text-white rounded-lg p-6 text-center mt-8">
-                <h3 class="text-xl font-bold mb-2">Have Questions?</h3>
-                <p class="text-sm text-gray-300 mb-4">Contact us regarding your data or this policy.</p>
-                <a href="mailto:lokesh141246@gmail.com" class="inline-flex items-center bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-full font-bold transition">
+            <section class="bg-slate-900 text-white rounded-xl p-8 text-center mt-12 shadow-lg">
+                <h3 class="text-2xl font-bold mb-2">Questions?</h3>
+                <p class="text-slate-400 mb-6 text-sm">Contact us regarding your data privacy.</p>
+                <a href="mailto:lokesh141246@gmail.com" class="inline-flex items-center bg-orange-600 hover:bg-orange-500 text-white px-8 py-3 rounded-full font-bold transition transform hover:scale-105 shadow-lg">
                     <i class="fas fa-envelope mr-2"></i> lokesh141246@gmail.com
                 </a>
             </section>
 
         </div>
         
-        <div class="bg-gray-100 p-4 text-center text-xs text-gray-500 border-t">
+        <div class="bg-gray-50 p-6 text-center text-xs text-gray-400 border-t">
             &copy; 2024 Campus Bite. All rights reserved.
         </div>
     </div>
 
+    <button id="backToTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+            class="fixed bottom-24 right-6 bg-slate-800 text-white w-12 h-12 rounded-full shadow-xl hover:bg-orange-600 focus:outline-none flex items-center justify-center text-xl z-50 cursor-pointer">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <div id="consentBanner" class="fixed bottom-0 left-0 w-full bg-white border-t border-gray-200 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] p-4 z-50">
+        <div class="max-w-3xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p class="text-sm text-gray-600 text-center sm:text-left">
+                By using <strong>Campus Bite</strong>, you agree to our Terms & Privacy Policy.
+            </p>
+            <button onclick="document.getElementById('consentBanner').style.display='none'" 
+                    class="bg-orange-600 hover:bg-orange-700 text-white px-6 py-2 rounded-lg text-sm font-bold transition w-full sm:w-auto">
+                I Agree
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Feature: Show 'Back to Top' button only when scrolled down
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        };
+    </script>
 </body>
 </html>
